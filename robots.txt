@@ -1,0 +1,4 @@
+# Locamons — robots.txt — v1.0
+User-agent: *
+Allow: /
+Sitemap: https://www.locamons.be/sitemap.xml
