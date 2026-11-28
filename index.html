@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Locamons — index.html — v2.6 (2026-11-28) — généré depuis le canevas Main.dc.html v2.6 -->
+<!-- Locamons — index.html — v2.7 (2026-11-28) — généré depuis le canevas Main.dc.html v2.6 + script v1.1 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -430,7 +430,7 @@ html{scroll-behavior:smooth;scroll-padding-top:20px}
 </footer>
 </div>
 <script>
-/* Locamons — script du site — v1.0 (2026-11-28) */
+/* Locamons — script du site — v1.1 (2026-11-28) */
 (function(){
   /* Adresse du webhook Make : vide tant que le scénario n'est pas importé.
      Vide = le formulaire ouvre la messagerie de l'internaute (mailto). */
@@ -484,17 +484,26 @@ html{scroll-behavior:smooth;scroll-padding-top:20px}
     var d = { profil: form.profil.value, nom: form.nom.value.trim(), courriel: form.courriel.value.trim(),
       telephone: form.telephone.value.trim(), immeuble: form.immeuble.value, entree: form.entree.value,
       message: form.message.value.trim(), envoye_le: new Date().toISOString() };
+    var mois = "";
+    if (d.entree){ var p = d.entree.split("-"); mois = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"][+p[1]-1] + " " + p[0]; }
+    var corps = "Nouvelle demande reçue par le formulaire du site www.locamons.be\n\n" +
+      "Profil : " + d.profil + "\nNom : " + d.nom + "\nCourriel : " + d.courriel +
+      "\nTéléphone : " + (d.telephone || "non communiqué") + "\nImmeuble souhaité : " + d.immeuble +
+      "\nEntrée souhaitée : " + (mois || "non précisée") + "\n\nMessage :\n" + d.message +
+      "\n\nPour répondre : " + d.courriel;
+    var objet = "Locamons — demande de renseignements — " + d.immeuble + " — " + d.nom;
     if (!WEBHOOK_URL){
-      var corps = "Profil : " + d.profil + "\nNom : " + d.nom + "\nCourriel : " + d.courriel +
-        "\nTéléphone : " + (d.telephone || "-") + "\nImmeuble : " + d.immeuble +
-        "\nEntrée souhaitée : " + (d.entree || "-") + "\n\n" + d.message;
-      location.href = "mailto:" + COURRIEL + "?subject=" + encodeURIComponent("Demande de renseignements — " + d.immeuble) + "&body=" + encodeURIComponent(corps);
+      location.href = "mailto:" + COURRIEL + "?subject=" + encodeURIComponent(objet) + "&body=" + encodeURIComponent(corps);
       montrer(true, "Votre messagerie s'ouvre avec la demande préremplie : il reste à l'envoyer.");
       return;
     }
+    d.objet_courriel = objet; d.corps_courriel = corps;
     var btn = document.getElementById("envoyer"); btn.disabled = true; btn.textContent = "Envoi en cours…";
-    fetch(WEBHOOK_URL, { method: "POST", body: new URLSearchParams(d) })
-      .then(function(r){ if (!r.ok) throw new Error(r.status); form.reset(); montrer(true, "Votre demande a bien été envoyée. Une réponse vous parviendra par courriel."); })
+    /* Même appel que RDV EDL (JSON vers un webhook Make) : toute réponse 200 vaut réception,
+       y compris « Accepted » quand le scénario met la demande en file d'attente. */
+    fetch(WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) })
+      .then(function(r){ if (!r.ok) throw new Error(r.status); form.reset(); form.profil.value = "Étudiant";
+        montrer(true, "Votre demande a bien été envoyée. Une réponse vous parviendra par courriel."); })
       .catch(function(){ montrer(false, "L'envoi n'a pas abouti. Vous pouvez écrire directement à " + COURRIEL + "."); })
       .finally(function(){ btn.disabled = false; btn.textContent = "Envoyer ma demande"; });
   });
