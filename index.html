@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Locamons — index.html — v3.2 (2026-11-28) — généré depuis le canevas Main.dc.html v2.6 + script v1.3 — polices locales, page vie privée -->
+<!-- Locamons — index.html — v3.3 (2026-11-28) — généré depuis le canevas Main.dc.html v2.6 + script v1.3 — polices locales, page vie privée -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -28,6 +28,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid #ffe8a3;outline-offset
 html{scroll-behavior:smooth;scroll-padding-top:20px}
 *{box-sizing:border-box}
 .carrousel::-webkit-scrollbar{display:none}
+@media (max-width:600px){#formulaire{grid-template-columns:minmax(0,1fr)!important;padding:22px!important}}
 </style>
 </head>
 <body>
@@ -397,7 +398,7 @@ html{scroll-behavior:smooth;scroll-padding-top:20px}
       </label>
       <label style="grid-column: 1 / -1; font-size: 14px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Date d'entrée souhaitée<input type="month" name="entree" style="padding: 13px; border: 2px solid #e6dccd; border-radius: 14px; background: #fff"></label>
       <label style="grid-column: 1 / -1; font-size: 14px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Votre message<textarea rows="4" name="message" required style="padding: 13px; border: 2px solid #e6dccd; border-radius: 14px; background: #fff; resize: vertical"></textarea></label>
-      <label style="grid-column: 1 / -1; font-size: 14px; color: #5a5577; display: flex; gap: 10px; align-items: flex-start"><input type="checkbox" name="accord" style="margin-top: 3px; width: 20px; height: 20px">J'accepte que mes coordonnées servent uniquement à répondre à ma demande (voir <a href="vie-privee.html" style="color: #2e2a45">vie privée</a>).</label>
+      <label style="grid-column: 1 / -1; font-size: 14px; color: #5a5577; display: flex; gap: 10px; align-items: flex-start"><input type="checkbox" name="accord" style="margin-top: 3px; width: 20px; height: 20px"><span style="flex: 1; min-width: 0; line-height: 1.5">J'accepte que mes coordonnées servent uniquement à répondre à ma demande (voir <a href="vie-privee.html" style="color: #2e2a45">vie privée</a>).</span></label>
       <div aria-hidden="true" style="position: absolute; left: -9999px"><label>Ne pas remplir<input name="site" tabindex="-1" autocomplete="off"></label></div><input type="hidden" name="profil" value="Étudiant"><div id="statut" role="status" aria-live="polite" style="grid-column: 1 / -1; display: none; font-size: 15px; padding: 12px 14px; border-radius: 12px"></div><button type="submit" id="envoyer" style="grid-column: 1 / -1; background: #ffcdbd; color: #2e2a45; border: 0; font-weight: 800; font-size: 18px; padding: 18px; border-radius: 999px; cursor: pointer">Envoyer ma demande</button>
     </form>
   </div>
@@ -406,7 +407,7 @@ html{scroll-behavior:smooth;scroll-padding-top:20px}
 <footer style="background: #e9e3fb; color: #4f4a6b; padding: 32px 5vw; font-size: 14px">
   <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between">
     <span><strong style="font-family: Unbounded, sans-serif; color: #2e2a45">locamons</strong> — studios et logements à Mons</span>
-    <span><a href="vie-privee.html" style="color: #2e2a45">Mentions légales et vie privée</a> · Site v3.2</span>
+    <span><a href="vie-privee.html" style="color: #2e2a45">Mentions légales et vie privée</a> · Site v3.3</span>
   </div>
 </footer>
 </div>
