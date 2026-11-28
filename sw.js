@@ -1,5 +1,5 @@
-/* Locamons — service worker — v1.7 */
-const CACHE = "locamons-v3.1";
+/* Locamons — service worker — v1.8 */
+const CACHE = "locamons-v3.2";
 const FICHIERS = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FICHIERS))); self.skipWaiting(); });
 self.addEventListener("activate", e => {
