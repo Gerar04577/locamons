@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Locamons — index.html — v2.8 (2026-11-28) — généré depuis le canevas Main.dc.html v2.6 + script v1.2 -->
+<!-- Locamons — index.html — v2.9 (2026-11-28) — généré depuis le canevas Main.dc.html v2.6 + script v1.2 — polices locales, page vie privée -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -17,9 +17,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Locamons">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/polices.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "RealEstateAgent", "name": "Locamons", "url": "https://www.locamons.be/", "email": "jemagerard@gmail.com", "telephone": "+32475603439", "areaServed": "Mons", "description": "Studios d'étudiant meublés et appartements à louer à Mons, loués directement par le propriétaire."}</script>
 <style>
 body{margin:0;background:#fffcf8}
@@ -416,7 +414,7 @@ html{scroll-behavior:smooth;scroll-padding-top:20px}
       </label>
       <label style="grid-column: 1 / -1; font-size: 14px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Date d'entrée souhaitée<input type="month" name="entree" style="padding: 13px; border: 2px solid #e6dccd; border-radius: 14px; background: #fff"></label>
       <label style="grid-column: 1 / -1; font-size: 14px; font-weight: 600; display: flex; flex-direction: column; gap: 6px">Votre message<textarea rows="4" name="message" required style="padding: 13px; border: 2px solid #e6dccd; border-radius: 14px; background: #fff; resize: vertical"></textarea></label>
-      <label style="grid-column: 1 / -1; font-size: 14px; color: #5a5577; display: flex; gap: 10px; align-items: flex-start"><input type="checkbox" name="accord" style="margin-top: 3px; width: 20px; height: 20px">J'accepte que mes coordonnées servent uniquement à répondre à ma demande.</label>
+      <label style="grid-column: 1 / -1; font-size: 14px; color: #5a5577; display: flex; gap: 10px; align-items: flex-start"><input type="checkbox" name="accord" style="margin-top: 3px; width: 20px; height: 20px">J'accepte que mes coordonnées servent uniquement à répondre à ma demande (voir <a href="vie-privee.html" style="color: #2e2a45">vie privée</a>).</label>
       <div aria-hidden="true" style="position: absolute; left: -9999px"><label>Ne pas remplir<input name="site" tabindex="-1" autocomplete="off"></label></div><input type="hidden" name="profil" value="Étudiant"><div id="statut" role="status" aria-live="polite" style="grid-column: 1 / -1; display: none; font-size: 15px; padding: 12px 14px; border-radius: 12px"></div><button type="submit" id="envoyer" style="grid-column: 1 / -1; background: #ffcdbd; color: #2e2a45; border: 0; font-weight: 800; font-size: 18px; padding: 18px; border-radius: 999px; cursor: pointer">Envoyer ma demande</button>
     </form>
   </div>
@@ -425,7 +423,7 @@ html{scroll-behavior:smooth;scroll-padding-top:20px}
 <footer style="background: #e9e3fb; color: #4f4a6b; padding: 32px 5vw; font-size: 14px">
   <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between">
     <span><strong style="font-family: Unbounded, sans-serif; color: #2e2a45">locamons</strong> — studios et logements à Mons</span>
-    <span>Vos données servent uniquement à répondre à votre demande · Site v2.8</span>
+    <span><a href="vie-privee.html" style="color: #2e2a45">Vie privée et cookies</a> · Site v2.9</span>
   </div>
 </footer>
 </div>
